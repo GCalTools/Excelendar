@@ -92,6 +92,7 @@
     "changed": "تم التغيير",
     "importAll": "استيراد الكل",
     "export": "تصدير",
+    "linkCalendar": "ربط التقويم",
     "error": "خطأ",
     "errorsCount": "أخطاء ({count}):",
     "ready": "جاهز",
@@ -127,7 +128,10 @@
     "accountVerified": "الحساب: {account}",
     "failedToLoadCalendars": "فشل تحميل التقويمات",
     "loadedWorksheetCalendar": "تم تحميل تقويم ورقة العمل: {calendar}",
-    "previousCalendarNotAvailable": "التقويم المرتبط سابقاً لم يعد متاحاً"
+    "previousCalendarNotAvailable": "التقويم المرتبط سابقاً لم يعد متاحاً",
+    "templateDetected": "تم اكتشاف قالب - حدد تقويماً للربط",
+    "calendarLinked": "تم ربط التقويم بنجاح",
+    "calendarLinkFailed": "فشل ربط التقويم"
   },
   "license": {
     "licensed": "مرخص",
@@ -173,6 +177,7 @@
     "noChangesToApply": "لا توجد تغييرات للتطبيق",
     "syncedChanges": "تمت مزامنة {count} {countWord} بنجاح",
     "syncedChangesWithSkipped": "تمت مزامنة {count} {countWord} بنجاح (تم تخطي {skipped} {skippedWord} غير متغير)",
+    "formulaColumnsKept": " (تم الاحتفاظ بأعمدة الصيغ: {columns})",
     "importChangesFailed": "فشل استيراد التغييرات: {error}",
     "syncTokenExpired": "انتهت صلاحية رمز المزامنة. يرجى إجراء استيراد كامل لإعادة تعيين المزامنة.",
     "importingEvents": "جارٍ استيراد أحداث التقويم...",
@@ -860,7 +865,7 @@
       "warningLabel": "تحذير:",
       "warningMessage": "حذف الأحداث المكررة مع الضيوف قد يؤدي إلى إرسال إشعارات بالبريد الإلكتروني للحضور.",
       "previewLabel": "معاينة:",
-      "previewMessage": "تم العثور على {count} حدث مكرر. سيتم الاحتفاظ بتكرارات السلاسل على الحالات الفردية. وإلا، سيتم الاحتفاظ بأقدم حدث في كل مجموعة.",
+      "previewMessage": "تم العثور على {count} حدث مكرر. سيتم الاحتفاظ بتكرارات السلاسل على الحالات الفردية. سيتم الاحتفاظ بالأحداث التي تحتوي على بيانات أكثر اكتمالاً في الحقول المتجاهلة.",
       "cancelButton": "إلغاء",
       "markButton": "تحديد {count} مكرر للحذف"
     },
@@ -906,6 +911,13 @@
       "importing": "استيراد الأحداث",
       "exporting": "تصدير التغييرات",
       "pleaseWait": "يرجى الانتظار"
+    },
+    "print": {
+      "title": "طباعة",
+      "loading": "جارٍ التحميل…",
+      "failed": "فشلت الطباعة: {error}",
+      "close": "إغلاق",
+      "resize": "تغيير العرض"
     },
     "ui": {
       "import": "استيراد",
@@ -964,7 +976,7 @@
       "statusSelectCalendar": "يرجى اختيار تقويم",
       "statusImportingAllEventsFreeTier": "استيراد الـ 50 حدث التالية (الطبقة المجانية)...",
       "statusImportingAllEvents": "استيراد جميع الأحداث...",
-      "statusImportedEventsFreeTier": "تم استيراد {count} حدث (الطبقة المجانية: الـ 50 القادمة)",
+      "statusImportedEventsFreeTier": "تم استيراد {count} حدث (الطبقة المجانية)",
       "statusImportedEventsWithRecurrence": "تم استيراد {count} حدث (مع التكرار)",
       "statusImportFailed": "فشل الاستيراد: {error}",
       "statusImportingDaysFreeTier": "استيراد الـ {days} يوم التالية (الطبقة المجانية: حد أقصى 50)...",
@@ -1024,8 +1036,6 @@
       "logFailedToUpdateEvent": "فشل تحديث الحدث: {subject}",
       "logFailedToDeleteEvent": "فشل حذف الحدث: {subject}",
       "logPermissionDenied": "تم رفض الإذن - قد يكون التقويم للقراءة فقط: {error}",
-      "logFailedToConvertRRule": "فشل تحويل RRULE إلى تنسيق Graph للحدث: {subject}",
-      "logFailedToParseRecurrence": "فشل تحليل بيانات التكرار للحدث: {subject}",
       "logExportWithIssues": "اكتمل التصدير مع مشاكل",
       "logEventsSkippedValidation": "تم تخطي {count} حدث بسبب أخطاء التحقق",
       "logExportSuccessful": "نجح التصدير: {details}",
@@ -1041,7 +1051,16 @@
       "logUpdatedRecurrence": "تم تحديث تكرار الحدث",
       "logUpdatedNotes": "تم تحديث ملاحظات الحدث",
       "logClearedAllFilters": "تم مسح جميع الفلاتر",
-      "logAppliedFilterPreset": "تم تطبيق إعداد الفلتر المسبق: {name}"
+      "logAppliedFilterPreset": "تم تطبيق إعداد الفلتر المسبق: {name}",
+      "datesLostTitle": "ستُفقد التواريخ المعدّلة",
+      "datesLostMessage": "تم نقل هذه التواريخ من الأحداث المتكررة أو تعديلها بشكل منفرد، وهي ليست ضمن التواريخ الجديدة للأحداث. ستُفقد عند التصدير.",
+      "exportAnyway": "التصدير على أي حال",
+      "goBack": "رجوع",
+      "logDatesNotKept": "تعذّر الاحتفاظ ببعض التواريخ المعدّلة للحدث {subject}: {dates}",
+      "exportFirstTitle": "صدّر هذه الأحداث أولاً",
+      "exportFirstMessage": "تحتوي هذه الأحداث المتكررة على تغييرات ليست في Outlook بعد. صدّرها أو تجاهل التغييرات قبل نسخها أو نقلها، حتى تنتقل معها تواريخها المنقولة والملغاة.",
+      "exportNow": "التصدير الآن",
+      "discardChanges": "تجاهل التغييرات"
     },
     "customRange": {
       "startDate": "تاريخ البداية",

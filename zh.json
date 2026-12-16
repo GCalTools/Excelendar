@@ -92,6 +92,7 @@
     "changed": "已更改",
     "importAll": "全部导入",
     "export": "导出",
+    "linkCalendar": "关联日历",
     "error": "错误",
     "errorsCount": "错误 ({count})：",
     "ready": "就绪",
@@ -126,7 +127,10 @@
     "accountVerified": "账户：{account}",
     "failedToLoadCalendars": "加载日历失败",
     "loadedWorksheetCalendar": "已加载工作表日历：{calendar}",
-    "previousCalendarNotAvailable": "之前关联的日历不再可用"
+    "previousCalendarNotAvailable": "之前关联的日历不再可用",
+    "templateDetected": "检测到模板 - 请选择要关联的日历",
+    "calendarLinked": "日历关联成功",
+    "calendarLinkFailed": "日历关联失败"
   },
   "license": {
     "licensed": "已授权",
@@ -170,6 +174,7 @@
     "noChangesToApply": "没有要应用的更改",
     "syncedChanges": "成功同步 {count} 个{countWord}",
     "syncedChangesWithSkipped": "成功同步 {count} 个{countWord}（跳过 {skipped} 个未更改的{skippedWord}）",
+    "formulaColumnsKept": "（已保留公式列：{columns}）",
     "importChangesFailed": "导入更改失败：{error}",
     "syncTokenExpired": "同步令牌已过期。请执行完整导入以重置同步。",
     "importingEvents": "正在导入日历事件...",
@@ -857,7 +862,7 @@
       "warningLabel": "警告：",
       "warningMessage": "删除有来宾的重复事件可能会向与会者发送电子邮件通知。",
       "previewLabel": "预览：",
-      "previewMessage": "找到 {count} 个重复事件。定期系列的实例将优先于单个实例保留。否则，每组中最早的事件将被保留。",
+      "previewMessage": "找到 {count} 个重复事件。定期系列的实例将优先于单个实例保留。具有更完整数据的事件（在忽略的字段中）将被保留。",
       "cancelButton": "取消",
       "markButton": "标记 {count} 个重复项以供删除"
     },
@@ -903,6 +908,13 @@
       "importing": "正在导入事件",
       "exporting": "正在导出更改",
       "pleaseWait": "请稍候"
+    },
+    "print": {
+      "title": "打印",
+      "loading": "正在加载…",
+      "failed": "打印失败：{error}",
+      "close": "关闭",
+      "resize": "调整宽度"
     },
     "ui": {
       "import": "导入",
@@ -961,7 +973,7 @@
       "statusSelectCalendar": "请选择日历",
       "statusImportingAllEventsFreeTier": "正在导入未来50个事件（免费版）...",
       "statusImportingAllEvents": "正在导入所有事件...",
-      "statusImportedEventsFreeTier": "已导入 {count} 个事件（免费版：未来50个）",
+      "statusImportedEventsFreeTier": "已导入 {count} 个事件（免费版）",
       "statusImportedEventsWithRecurrence": "已导入 {count} 个事件（含重复）",
       "statusImportFailed": "导入失败：{error}",
       "statusImportingDaysFreeTier": "正在导入未来 {days} 天（免费版：最多50个）...",
@@ -1021,8 +1033,6 @@
       "logFailedToUpdateEvent": "更新事件失败：{subject}",
       "logFailedToDeleteEvent": "删除事件失败：{subject}",
       "logPermissionDenied": "权限被拒绝 - 日历可能是只读的：{error}",
-      "logFailedToConvertRRule": "将事件的 RRULE 转换为 Graph 格式失败：{subject}",
-      "logFailedToParseRecurrence": "解析事件的重复数据失败：{subject}",
       "logExportWithIssues": "导出完成但有问题",
       "logEventsSkippedValidation": "{count} 个事件因验证错误被跳过",
       "logExportSuccessful": "导出成功：{details}",
@@ -1038,7 +1048,16 @@
       "logUpdatedRecurrence": "事件重复规则已更新",
       "logUpdatedNotes": "事件备注已更新",
       "logClearedAllFilters": "已清除所有筛选器",
-      "logAppliedFilterPreset": "已应用筛选器预设：{name}"
+      "logAppliedFilterPreset": "已应用筛选器预设：{name}",
+      "datesLostTitle": "已更改的日期将丢失",
+      "datesLostMessage": "重复事件中的这些日期曾被单独移动或更改，但不在事件的新日期之中。导出后它们将丢失。",
+      "exportAnyway": "仍然导出",
+      "goBack": "返回",
+      "logDatesNotKept": "无法保留 {subject} 的部分已更改日期：{dates}",
+      "exportFirstTitle": "请先导出这些事件",
+      "exportFirstMessage": "这些重复事件有尚未同步到 Outlook 的更改。请在复制或移动之前先导出它们，或放弃更改，以便已移动和已取消的日期一并复制或移动。",
+      "exportNow": "立即导出",
+      "discardChanges": "放弃更改"
     },
     "customRange": {
       "startDate": "开始日期",

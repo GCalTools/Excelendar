@@ -92,6 +92,7 @@
     "changed": "changed",
     "importAll": "Import All",
     "export": "Export",
+    "linkCalendar": "Link Calendar",
     "error": "Error",
     "errorsCount": "Errors ({count}):",
     "ready": "Ready",
@@ -127,7 +128,10 @@
     "accountVerified": "Account: {account}",
     "failedToLoadCalendars": "Failed to load calendars",
     "loadedWorksheetCalendar": "Loaded worksheet calendar: {calendar}",
-    "previousCalendarNotAvailable": "Previously associated calendar no longer available"
+    "previousCalendarNotAvailable": "Previously associated calendar no longer available",
+    "templateDetected": "Template detected - select a calendar to link",
+    "calendarLinked": "Calendar linked successfully",
+    "calendarLinkFailed": "Failed to link calendar"
   },
   "license": {
     "licensed": "Licensed",
@@ -173,6 +177,7 @@
     "noChangesToApply": "No changes to apply",
     "syncedChanges": "Successfully synced {count} {countWord}",
     "syncedChangesWithSkipped": "Successfully synced {count} {countWord} ({skipped} unchanged {skippedWord} skipped)",
+    "formulaColumnsKept": " (formula columns kept: {columns})",
     "importChangesFailed": "Import changes failed: {error}",
     "syncTokenExpired": "Sync token expired. Please perform a full import to reset sync.",
     "importingEvents": "Importing calendar events...",
@@ -860,7 +865,7 @@
       "warningLabel": "Warning:",
       "warningMessage": "Deleting duplicate events with guests may trigger email notifications to attendees.",
       "previewLabel": "Preview:",
-      "previewMessage": "{count} duplicate event(s) found. Recurring series occurrences will be kept over single instances. Otherwise, the earliest event in each group will be kept.",
+      "previewMessage": "{count} duplicate event(s) found. Recurring series occurrences will be kept over single instances. Events with more complete data in ignored fields will be kept.",
       "cancelButton": "Cancel",
       "markButton": "Mark {count} duplicate(s) for deletion"
     },
@@ -906,6 +911,13 @@
       "importing": "Importing Events",
       "exporting": "Exporting Changes",
       "pleaseWait": "Please wait"
+    },
+    "print": {
+      "title": "Print",
+      "loading": "Loading…",
+      "failed": "Print failed: {error}",
+      "close": "Close",
+      "resize": "Resize"
     },
     "ui": {
       "import": "Import",
@@ -964,7 +976,7 @@
       "statusSelectCalendar": "Please select a calendar",
       "statusImportingAllEventsFreeTier": "Importing next 50 events (free tier)...",
       "statusImportingAllEvents": "Importing all events...",
-      "statusImportedEventsFreeTier": "Imported {count} events (free tier: next 50 upcoming)",
+      "statusImportedEventsFreeTier": "Imported {count} events (free tier)",
       "statusImportedEventsWithRecurrence": "Imported {count} events (with recurrence)",
       "statusImportFailed": "Import failed: {error}",
       "statusImportingDaysFreeTier": "Importing next {days} days (free tier: max 50)...",
@@ -1024,8 +1036,6 @@
       "logFailedToUpdateEvent": "Failed to update event: {subject}",
       "logFailedToDeleteEvent": "Failed to delete event: {subject}",
       "logPermissionDenied": "Permission denied - Calendar may be read-only: {error}",
-      "logFailedToConvertRRule": "Failed to convert RRULE to Graph format for event: {subject}",
-      "logFailedToParseRecurrence": "Failed to parse recurrence data for event: {subject}",
       "logExportWithIssues": "Export completed with issues",
       "logEventsSkippedValidation": "{count} events skipped due to validation errors",
       "logExportSuccessful": "Export successful: {details}",
@@ -1041,7 +1051,16 @@
       "logUpdatedRecurrence": "Updated event recurrence",
       "logUpdatedNotes": "Updated event notes",
       "logClearedAllFilters": "Cleared all filters",
-      "logAppliedFilterPreset": "Applied filter preset: {name}"
+      "logAppliedFilterPreset": "Applied filter preset: {name}",
+      "datesLostTitle": "Changed dates will be lost",
+      "datesLostMessage": "These dates of repeating events were moved or changed on their own, and they are not among the events' new dates. They will be lost when you export.",
+      "exportAnyway": "Export anyway",
+      "goBack": "Back",
+      "logDatesNotKept": "Some changed dates of {subject} could not be kept: {dates}",
+      "exportFirstTitle": "Export these first",
+      "exportFirstMessage": "These repeating events have changes that aren't in Outlook yet. Export them, or discard the changes, before you copy or move them, so that their moved and cancelled dates go with them.",
+      "exportNow": "Export now",
+      "discardChanges": "Discard changes"
     },
     "customRange": {
       "startDate": "Start Date",

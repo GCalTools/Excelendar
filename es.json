@@ -92,6 +92,7 @@
     "changed": "cambiado",
     "importAll": "Importar Todo",
     "export": "Exportar",
+    "linkCalendar": "Vincular Calendario",
     "error": "Error",
     "errorsCount": "Errores ({count}):",
     "ready": "Listo",
@@ -126,7 +127,10 @@
     "accountVerified": "Cuenta: {account}",
     "failedToLoadCalendars": "Error al cargar calendarios",
     "loadedWorksheetCalendar": "Calendario de hoja cargado: {calendar}",
-    "previousCalendarNotAvailable": "El calendario asociado anteriormente ya no está disponible"
+    "previousCalendarNotAvailable": "El calendario asociado anteriormente ya no está disponible",
+    "templateDetected": "Plantilla detectada - seleccione un calendario para vincular",
+    "calendarLinked": "Calendario vinculado correctamente",
+    "calendarLinkFailed": "Error al vincular el calendario"
   },
   "license": {
     "licensed": "Licenciado",
@@ -170,6 +174,7 @@
     "noChangesToApply": "No hay cambios para aplicar",
     "syncedChanges": "Sincronizados correctamente {count} {countWord}",
     "syncedChangesWithSkipped": "Sincronizados correctamente {count} {countWord} ({skipped} {skippedWord} sin cambios omitidos)",
+    "formulaColumnsKept": " (columnas con fórmulas conservadas: {columns})",
     "importChangesFailed": "Importación de cambios fallida: {error}",
     "syncTokenExpired": "Token de sincronización expirado. Por favor realice una importación completa para restablecer la sincronización.",
     "importingEvents": "Importando eventos del calendario...",
@@ -857,7 +862,7 @@
       "warningLabel": "Advertencia:",
       "warningMessage": "Eliminar eventos duplicados con invitados puede activar notificaciones por correo electrónico a los asistentes.",
       "previewLabel": "Vista previa:",
-      "previewMessage": "{count} evento(s) duplicado(s) encontrado(s). Las ocurrencias de series recurrentes se mantendrán sobre instancias únicas. De lo contrario, se mantendrá el evento más temprano de cada grupo.",
+      "previewMessage": "{count} evento(s) duplicado(s) encontrado(s). Las ocurrencias de series recurrentes se mantendrán sobre instancias únicas. Se conservarán los eventos con datos más completos en los campos ignorados.",
       "cancelButton": "Cancelar",
       "markButton": "Marcar {count} duplicado(s) para eliminar"
     },
@@ -903,6 +908,13 @@
       "importing": "Importando Eventos",
       "exporting": "Exportando Cambios",
       "pleaseWait": "Por favor espere"
+    },
+    "print": {
+      "title": "Imprimir",
+      "loading": "Cargando…",
+      "failed": "Error al imprimir: {error}",
+      "close": "Cerrar",
+      "resize": "Cambiar el ancho"
     },
     "ui": {
       "import": "Importar",
@@ -961,7 +973,7 @@
       "statusSelectCalendar": "Por favor seleccione un calendario",
       "statusImportingAllEventsFreeTier": "Importando próximos 50 eventos (nivel gratuito)...",
       "statusImportingAllEvents": "Importando todos los eventos...",
-      "statusImportedEventsFreeTier": "Importados {count} eventos (nivel gratuito: próximos 50)",
+      "statusImportedEventsFreeTier": "Importados {count} eventos (nivel gratuito)",
       "statusImportedEventsWithRecurrence": "Importados {count} eventos (con recurrencia)",
       "statusImportFailed": "Error en importación: {error}",
       "statusImportingDaysFreeTier": "Importando próximos {days} días (nivel gratuito: máx 50)...",
@@ -1021,8 +1033,6 @@
       "logFailedToUpdateEvent": "Error al actualizar evento: {subject}",
       "logFailedToDeleteEvent": "Error al eliminar evento: {subject}",
       "logPermissionDenied": "Permiso denegado - El calendario puede ser de solo lectura: {error}",
-      "logFailedToConvertRRule": "Error al convertir RRULE a formato Graph para evento: {subject}",
-      "logFailedToParseRecurrence": "Error al analizar datos de recurrencia para evento: {subject}",
       "logExportWithIssues": "Exportación completada con problemas",
       "logEventsSkippedValidation": "{count} eventos omitidos por errores de validación",
       "logExportSuccessful": "Exportación exitosa: {details}",
@@ -1038,7 +1048,16 @@
       "logUpdatedRecurrence": "Recurrencia del evento actualizada",
       "logUpdatedNotes": "Notas del evento actualizadas",
       "logClearedAllFilters": "Todos los filtros eliminados",
-      "logAppliedFilterPreset": "Preset de filtro aplicado: {name}"
+      "logAppliedFilterPreset": "Preset de filtro aplicado: {name}",
+      "datesLostTitle": "Se perderán fechas modificadas",
+      "datesLostMessage": "Estas fechas de eventos recurrentes se movieron o modificaron por separado y no están entre las nuevas fechas de los eventos. Se perderán al exportar.",
+      "exportAnyway": "Exportar de todos modos",
+      "goBack": "Atrás",
+      "logDatesNotKept": "No se pudieron conservar algunas fechas modificadas de {subject}: {dates}",
+      "exportFirstTitle": "Exporte estos primero",
+      "exportFirstMessage": "Estos eventos recurrentes tienen cambios que aún no están en Outlook. Expórtelos o descarte los cambios antes de copiarlos o moverlos, para que sus fechas movidas y canceladas vayan con ellos.",
+      "exportNow": "Exportar ahora",
+      "discardChanges": "Descartar los cambios"
     },
     "customRange": {
       "startDate": "Fecha de inicio",

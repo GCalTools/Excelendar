@@ -93,6 +93,7 @@
     "changed": "שונה",
     "importAll": "ייבוא הכל",
     "export": "ייצוא",
+    "linkCalendar": "קשר לוח שנה",
     "error": "שגיאה",
     "errorsCount": "שגיאות ({count}):",
     "ready": "מוכן",
@@ -128,7 +129,10 @@
     "accountVerified": "חשבון: {account}",
     "failedToLoadCalendars": "טעינת לוחות השנה נכשלה",
     "loadedWorksheetCalendar": "נטען לוח השנה של הגיליון: {calendar}",
-    "previousCalendarNotAvailable": "לוח השנה המשויך קודם אינו זמין עוד"
+    "previousCalendarNotAvailable": "לוח השנה המשויך קודם אינו זמין עוד",
+    "templateDetected": "זוהתה תבנית - בחר לוח שנה לקישור",
+    "calendarLinked": "לוח השנה קושר בהצלחה",
+    "calendarLinkFailed": "קישור לוח השנה נכשל"
   },
   "license": {
     "licensed": "מורשה",
@@ -174,6 +178,7 @@
     "noChangesToApply": "אין שינויים להחלה",
     "syncedChanges": "סונכרנו בהצלחה {count} {countWord}",
     "syncedChangesWithSkipped": "סונכרנו בהצלחה {count} {countWord} ({skipped} {skippedWord} ללא שינוי דולגו)",
+    "formulaColumnsKept": " (עמודות נוסחאות נשמרו: {columns})",
     "importChangesFailed": "ייבוא השינויים נכשל: {error}",
     "syncTokenExpired": "טוקן הסנכרון פג. אנא בצע ייבוא מלא לאיפוס הסנכרון.",
     "importingEvents": "מייבא אירועי לוח שנה...",
@@ -861,7 +866,7 @@
       "warningLabel": "אזהרה:",
       "warningMessage": "מחיקת אירועים כפולים עם אורחים עשויה לגרום לשליחת הודעות דוא\"ל למשתתפים.",
       "previewLabel": "תצוגה מקדימה:",
-      "previewMessage": "נמצאו {count} אירוע(ים) כפול(ים). מופעי סדרות חוזרות יישמרו על פני מופעים בודדים. אחרת, האירוע המוקדם ביותר בכל קבוצה יישמר.",
+      "previewMessage": "נמצאו {count} אירוע(ים) כפול(ים). מופעי סדרות חוזרות יישמרו על פני מופעים בודדים. אירועים עם נתונים מלאים יותר בשדות שהתעלמו מהם יישמרו.",
       "cancelButton": "ביטול",
       "markButton": "סמן {count} כפילות למחיקה"
     },
@@ -907,6 +912,13 @@
       "importing": "מייבא אירועים",
       "exporting": "מייצא שינויים",
       "pleaseWait": "אנא המתן"
+    },
+    "print": {
+      "title": "הדפסה",
+      "loading": "טוען…",
+      "failed": "ההדפסה נכשלה: {error}",
+      "close": "סגירה",
+      "resize": "שינוי הרוחב"
     },
     "ui": {
       "import": "ייבוא",
@@ -965,7 +977,7 @@
       "statusSelectCalendar": "אנא בחר לוח שנה",
       "statusImportingAllEventsFreeTier": "מייבא 50 אירועים הבאים (שכבה חינמית)...",
       "statusImportingAllEvents": "מייבא את כל האירועים...",
-      "statusImportedEventsFreeTier": "יובאו {count} אירועים (שכבה חינמית: 50 הקרובים הבאים)",
+      "statusImportedEventsFreeTier": "יובאו {count} אירועים (שכבה חינמית)",
       "statusImportedEventsWithRecurrence": "יובאו {count} אירועים (עם חזרות)",
       "statusImportFailed": "הייבוא נכשל: {error}",
       "statusImportingDaysFreeTier": "מייבא {days} הימים הבאים (שכבה חינמית: מקסימום 50)...",
@@ -1025,8 +1037,6 @@
       "logFailedToUpdateEvent": "עדכון אירוע נכשל: {subject}",
       "logFailedToDeleteEvent": "מחיקת אירוע נכשלה: {subject}",
       "logPermissionDenied": "ההרשאה נדחתה - ייתכן שלוח השנה לקריאה בלבד: {error}",
-      "logFailedToConvertRRule": "המרת RRULE לפורמט Graph נכשלה עבור אירוע: {subject}",
-      "logFailedToParseRecurrence": "פענוח נתוני חזרה נכשל עבור אירוע: {subject}",
       "logExportWithIssues": "הייצוא הושלם עם בעיות",
       "logEventsSkippedValidation": "{count} אירועים דולגו עקב שגיאות אימות",
       "logExportSuccessful": "הייצוא הצליח: {details}",
@@ -1042,7 +1052,16 @@
       "logUpdatedRecurrence": "חזרת האירוע עודכנה",
       "logUpdatedNotes": "הערות האירוע עודכנו",
       "logClearedAllFilters": "כל המסננים נוקו",
-      "logAppliedFilterPreset": "הוחלה הגדרת מסנן מוגדרת מראש: {name}"
+      "logAppliedFilterPreset": "הוחלה הגדרת מסנן מוגדרת מראש: {name}",
+      "datesLostTitle": "תאריכים ששונו יאבדו",
+      "datesLostMessage": "תאריכים אלה של אירועים חוזרים הועברו או שונו בנפרד, והם אינם בין התאריכים החדשים של האירועים. הם יאבדו בעת הייצוא.",
+      "exportAnyway": "ייצוא בכל זאת",
+      "goBack": "חזרה",
+      "logDatesNotKept": "לא ניתן היה לשמור חלק מהתאריכים ששונו של {subject}: {dates}",
+      "exportFirstTitle": "יש לייצא תחילה את אלה",
+      "exportFirstMessage": "לאירועים חוזרים אלה יש שינויים שעדיין אינם ב-Outlook. יש לייצא אותם או למחוק את השינויים לפני העתקה או העברה, כדי שהתאריכים שהועברו ובוטלו יעברו איתם.",
+      "exportNow": "ייצוא עכשיו",
+      "discardChanges": "מחיקת השינויים"
     },
     "customRange": {
       "startDate": "תאריך התחלה",

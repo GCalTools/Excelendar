@@ -92,6 +92,7 @@
     "changed": "変更済み",
     "importAll": "すべてインポート",
     "export": "エクスポート",
+    "linkCalendar": "カレンダーをリンク",
     "error": "エラー",
     "errorsCount": "エラー ({count})：",
     "ready": "準備完了",
@@ -126,7 +127,10 @@
     "accountVerified": "アカウント：{account}",
     "failedToLoadCalendars": "カレンダーの読み込みに失敗しました",
     "loadedWorksheetCalendar": "ワークシートカレンダーを読み込みました：{calendar}",
-    "previousCalendarNotAvailable": "以前関連付けられていたカレンダーは利用できなくなりました"
+    "previousCalendarNotAvailable": "以前関連付けられていたカレンダーは利用できなくなりました",
+    "templateDetected": "テンプレートが検出されました - リンクするカレンダーを選択してください",
+    "calendarLinked": "カレンダーが正常にリンクされました",
+    "calendarLinkFailed": "カレンダーのリンクに失敗しました"
   },
   "license": {
     "licensed": "ライセンス済み",
@@ -170,6 +174,7 @@
     "noChangesToApply": "適用する変更はありません",
     "syncedChanges": "{count}件の{countWord}を同期しました",
     "syncedChangesWithSkipped": "{count}件の{countWord}を同期しました（{skipped}件の未変更{skippedWord}をスキップ）",
+    "formulaColumnsKept": "（数式の列を保持: {columns}）",
     "importChangesFailed": "変更のインポートに失敗しました：{error}",
     "syncTokenExpired": "同期トークンの有効期限が切れています。完全インポートを実行して同期をリセットしてください。",
     "importingEvents": "カレンダーイベントをインポート中...",
@@ -857,7 +862,7 @@
       "warningLabel": "警告：",
       "warningMessage": "ゲストがいる重複イベントを削除すると、参加者にメール通知が送信される場合があります。",
       "previewLabel": "プレビュー：",
-      "previewMessage": "{count} 件の重複イベントが見つかりました。定期的なシリーズの出現は単一のインスタンスよりも優先されます。それ以外の場合は、各グループの最も早いイベントが保持されます。",
+      "previewMessage": "{count} 件の重複イベントが見つかりました。定期的なシリーズの出現は単一のインスタンスよりも優先されます。無視されたフィールドでより完全なデータを持つイベントが保持されます。",
       "cancelButton": "キャンセル",
       "markButton": "{count} 件の重複を削除対象にマーク"
     },
@@ -903,6 +908,13 @@
       "importing": "イベントをインポート中",
       "exporting": "変更をエクスポート中",
       "pleaseWait": "お待ちください"
+    },
+    "print": {
+      "title": "印刷",
+      "loading": "読み込み中…",
+      "failed": "印刷に失敗しました: {error}",
+      "close": "閉じる",
+      "resize": "幅を変更"
     },
     "ui": {
       "import": "インポート",
@@ -961,7 +973,7 @@
       "statusSelectCalendar": "カレンダーを選択してください",
       "statusImportingAllEventsFreeTier": "次の50件のイベントをインポート中（無料プラン）...",
       "statusImportingAllEvents": "すべてのイベントをインポート中...",
-      "statusImportedEventsFreeTier": "{count} 件のイベントをインポートしました（無料プラン：次の50件）",
+      "statusImportedEventsFreeTier": "{count} 件のイベントをインポートしました（無料プラン）",
       "statusImportedEventsWithRecurrence": "{count} 件のイベントをインポートしました（繰り返し含む）",
       "statusImportFailed": "インポートに失敗しました：{error}",
       "statusImportingDaysFreeTier": "次の {days} 日間をインポート中（無料プラン：最大50件）...",
@@ -1021,8 +1033,6 @@
       "logFailedToUpdateEvent": "イベントの更新に失敗しました：{subject}",
       "logFailedToDeleteEvent": "イベントの削除に失敗しました：{subject}",
       "logPermissionDenied": "権限が拒否されました - カレンダーは読み取り専用の可能性があります：{error}",
-      "logFailedToConvertRRule": "イベントの RRULE を Graph 形式に変換できませんでした：{subject}",
-      "logFailedToParseRecurrence": "イベントの繰り返しデータの解析に失敗しました：{subject}",
       "logExportWithIssues": "エクスポートが問題ありで完了しました",
       "logEventsSkippedValidation": "{count} 件のイベントが検証エラーのためスキップされました",
       "logExportSuccessful": "エクスポート成功：{details}",
@@ -1038,7 +1048,16 @@
       "logUpdatedRecurrence": "イベントの繰り返しを更新しました",
       "logUpdatedNotes": "イベントのメモを更新しました",
       "logClearedAllFilters": "すべてのフィルターを消去しました",
-      "logAppliedFilterPreset": "フィルタープリセットを適用しました：{name}"
+      "logAppliedFilterPreset": "フィルタープリセットを適用しました：{name}",
+      "datesLostTitle": "変更した日付が失われます",
+      "datesLostMessage": "定期的なイベントのこれらの日付は個別に移動または変更されていますが、イベントの新しい日付には含まれていません。エクスポートすると失われます。",
+      "exportAnyway": "このままエクスポート",
+      "goBack": "戻る",
+      "logDatesNotKept": "{subject} の変更された日付の一部を保持できませんでした: {dates}",
+      "exportFirstTitle": "先にエクスポートしてください",
+      "exportFirstMessage": "これらの定期的なイベントには、まだ Outlook に反映されていない変更があります。移動またはキャンセルした日付も一緒にコピーまたは移動できるように、先にエクスポートするか、変更を破棄してください。",
+      "exportNow": "今すぐエクスポート",
+      "discardChanges": "変更を破棄"
     },
     "customRange": {
       "startDate": "開始日",

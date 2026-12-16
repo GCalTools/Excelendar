@@ -92,6 +92,7 @@
     "changed": "geändert",
     "importAll": "Alles Importieren",
     "export": "Exportieren",
+    "linkCalendar": "Kalender Verknüpfen",
     "error": "Fehler",
     "errorsCount": "Fehler ({count}):",
     "ready": "Bereit",
@@ -126,7 +127,10 @@
     "accountVerified": "Konto: {account}",
     "failedToLoadCalendars": "Kalender konnten nicht geladen werden",
     "loadedWorksheetCalendar": "Arbeitsblatt-Kalender geladen: {calendar}",
-    "previousCalendarNotAvailable": "Zuvor verknüpfter Kalender nicht mehr verfügbar"
+    "previousCalendarNotAvailable": "Zuvor verknüpfter Kalender nicht mehr verfügbar",
+    "templateDetected": "Vorlage erkannt - wählen Sie einen Kalender zum Verknüpfen",
+    "calendarLinked": "Kalender erfolgreich verknüpft",
+    "calendarLinkFailed": "Kalender konnte nicht verknüpft werden"
   },
   "license": {
     "licensed": "Lizenziert",
@@ -172,6 +176,7 @@
     "noChangesToApply": "Keine Änderungen anzuwenden",
     "syncedChanges": "Erfolgreich {count} {countWord} synchronisiert",
     "syncedChangesWithSkipped": "Erfolgreich {count} {countWord} synchronisiert ({skipped} unveränderte {skippedWord} übersprungen)",
+    "formulaColumnsKept": " (Formelspalten beibehalten: {columns})",
     "importChangesFailed": "Import von Änderungen fehlgeschlagen: {error}",
     "syncTokenExpired": "Sync-Token abgelaufen. Bitte führen Sie einen vollständigen Import durch, um die Synchronisation zurückzusetzen.",
     "importingEvents": "Kalenderereignisse werden importiert...",
@@ -859,7 +864,7 @@
       "warningLabel": "Warnung:",
       "warningMessage": "Das Löschen doppelter Ereignisse mit Gästen kann E-Mail-Benachrichtigungen an Teilnehmer auslösen.",
       "previewLabel": "Vorschau:",
-      "previewMessage": "{count} doppelte(s) Ereignis(se) gefunden. Wiederkehrende Serieninstanzen werden gegenüber einzelnen Instanzen beibehalten. Andernfalls wird das früheste Ereignis jeder Gruppe beibehalten.",
+      "previewMessage": "{count} doppelte(s) Ereignis(se) gefunden. Wiederkehrende Serieninstanzen werden gegenüber einzelnen Instanzen beibehalten. Ereignisse mit vollständigeren Daten in ignorierten Feldern werden beibehalten.",
       "cancelButton": "Abbrechen",
       "markButton": "{count} Duplikat(e) zum Löschen markieren"
     },
@@ -905,6 +910,13 @@
       "importing": "Importiere Ereignisse",
       "exporting": "Exportiere Änderungen",
       "pleaseWait": "Bitte warten"
+    },
+    "print": {
+      "title": "Drucken",
+      "loading": "Wird geladen…",
+      "failed": "Drucken fehlgeschlagen: {error}",
+      "close": "Schließen",
+      "resize": "Größe ändern"
     },
     "ui": {
       "import": "Importieren",
@@ -963,7 +975,7 @@
       "statusSelectCalendar": "Bitte wählen Sie einen Kalender",
       "statusImportingAllEventsFreeTier": "Importiere nächste 50 Termine (kostenlose Stufe)...",
       "statusImportingAllEvents": "Importiere alle Termine...",
-      "statusImportedEventsFreeTier": "{count} Termine importiert (kostenlose Stufe: nächste 50)",
+      "statusImportedEventsFreeTier": "{count} Termine importiert (kostenlose Stufe)",
       "statusImportedEventsWithRecurrence": "{count} Termine importiert (mit Wiederholung)",
       "statusImportFailed": "Import fehlgeschlagen: {error}",
       "statusImportingDaysFreeTier": "Importiere nächste {days} Tage (kostenlose Stufe: max 50)...",
@@ -1023,8 +1035,6 @@
       "logFailedToUpdateEvent": "Fehler beim Aktualisieren des Termins: {subject}",
       "logFailedToDeleteEvent": "Fehler beim Löschen des Termins: {subject}",
       "logPermissionDenied": "Berechtigung verweigert - Kalender ist möglicherweise schreibgeschützt: {error}",
-      "logFailedToConvertRRule": "Fehler bei der Konvertierung von RRULE in das Graph-Format für Termin: {subject}",
-      "logFailedToParseRecurrence": "Fehler beim Parsen der Wiederholungsdaten für Termin: {subject}",
       "logExportWithIssues": "Export mit Problemen abgeschlossen",
       "logEventsSkippedValidation": "{count} Termine wegen Validierungsfehlern übersprungen",
       "logExportSuccessful": "Export erfolgreich: {details}",
@@ -1040,7 +1050,16 @@
       "logUpdatedRecurrence": "Terminwiederholung aktualisiert",
       "logUpdatedNotes": "Terminnotizen aktualisiert",
       "logClearedAllFilters": "Alle Filter gelöscht",
-      "logAppliedFilterPreset": "Filtervoreinstellung angewendet: {name}"
+      "logAppliedFilterPreset": "Filtervoreinstellung angewendet: {name}",
+      "datesLostTitle": "Geänderte Termine gehen verloren",
+      "datesLostMessage": "Diese Termine von Serien wurden einzeln verschoben oder geändert und gehören nicht zu den neuen Terminen der Serie. Sie gehen beim Exportieren verloren.",
+      "exportAnyway": "Trotzdem exportieren",
+      "goBack": "Zurück",
+      "logDatesNotKept": "Einige geänderte Termine von {subject} konnten nicht beibehalten werden: {dates}",
+      "exportFirstTitle": "Diese zuerst exportieren",
+      "exportFirstMessage": "Diese Serien haben Änderungen, die noch nicht in Outlook sind. Exportieren Sie sie oder verwerfen Sie die Änderungen, bevor Sie sie kopieren oder verschieben, damit verschobene und abgesagte Termine mitgenommen werden.",
+      "exportNow": "Jetzt exportieren",
+      "discardChanges": "Änderungen verwerfen"
     },
     "customRange": {
       "startDate": "Startdatum",
